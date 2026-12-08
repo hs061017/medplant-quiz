@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>약용식물학 객관식 문제</title>
+<style>
+:root{--g:#1f3a2e;--g2:#3e5c48;--gold:#d9a441;--bg:#f6f4ee;--card:#fff;--line:#e3e0d6;--ok:#2e7d4f;--no:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,label,select{touch-action:manipulation}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:#222;line-height:1.5}
+header{background:var(--g);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+header h1{font-size:18px;margin:0;font-weight:700}
+header .sub{color:var(--gold);font-size:13px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 10px;color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;background:#fafaf7;font-size:14px;user-select:none}
+.chips label.on{background:var(--g);border-color:var(--g);color:#fff}
+.chips input{accent-color:var(--gold)}
+.hint{font-size:12.5px;color:#777;margin-top:8px}
+select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px;background:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;background:var(--g);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.warn{background:#fff;color:var(--no);border:1.5px solid var(--no)}
+.btn.small{padding:8px 12px;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:150px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;color:#555}
+.barw{height:6px;background:#e5e2d8;border-radius:9px;overflow:hidden;margin-bottom:14px}
+#bar{height:100%;background:var(--gold);transition:width .3s}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#eef1ec;color:var(--g2);margin:0 6px 6px 0;font-weight:600}
+.tag.ghost{background:transparent;border:1px solid var(--line);color:#777;font-weight:500}
+.t-b{background:#fdf0d5;color:#8a5a00}.t-t{background:#e4efe7;color:#1f5c3a}.t-m{background:#e8e6f6;color:#4a3f9a}.t-w{background:#fbe3e0;color:var(--no)}
+#qtext{font-size:18px;font-weight:700;margin:6px 0 16px;word-break:keep-all}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;font-size:15.5px;cursor:pointer;color:#222;word-break:keep-all}
+.opt:hover:not(:disabled){border-color:var(--g2);background:#f7faf7}
+.opt .num{flex:none;width:24px;height:24px;border-radius:50%;background:#eee;display:grid;place-items:center;font-size:13px;font-weight:700;color:#555}
+.opt.right{border-color:var(--ok);background:#eaf6ee}.opt.right .num{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:#fdeceb}.opt.wrong .num{background:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:14px;margin:6px 0 12px;font-size:14.5px}
+.fb.ok{background:#eaf6ee;border:1px solid #b9dfc6}.fb.no{background:#fdeceb;border:1px solid #f1c1bb}
+.exp{margin-top:6px;color:#333;font-size:14px}
+.src{margin-top:4px;color:#888;font-size:12.5px}
+#nextBtn{width:100%}
+.big{font-size:40px;font-weight:800;color:var(--g);text-align:center}
+.pct{text-align:center;color:var(--gold);font-weight:700;font-size:18px;margin-bottom:6px}
+.wcard .wq{font-weight:700;margin:4px 0 6px;word-break:keep-all}
+.wa{font-size:14px;color:#666}.wa.ok{color:var(--ok)}
+.muted{color:#888;text-align:center}
+.x{margin-left:auto;border:0;background:none;color:#aaa;font-size:16px;cursor:pointer}
+.x:hover{color:var(--no)}
+.stat{font-size:14px;color:#555}
+.stat b{color:var(--g)}
+</style>
+</head>
+<body>
+<header><div><h1>약용식물학 객관식 문제</h1><div class="sub">PHM4091 · 5–7주차 자료 · 총 <span id="total"></span>문항</div></div></header>
+<main>
+
+<section id="setup" class="screen">
+  <div class="card">
+    <h2>① 범위 (자료)</h2>
+    <div class="chips">
+      <label><input type="checkbox" name="w" value="5" checked> 5주차 자료 <small>(나자식물 · 백합과)</small></label>
+      <label><input type="checkbox" name="w" value="6" checked> 6주차 자료 <small>(단자엽 · 쌍자엽 1–12)</small></label>
+      <label><input type="checkbox" name="w" value="7" checked> 7주차 자료 <small>(쌍자엽 13–32)</small></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>② 출제 유형</h2>
+    <div class="chips">
+      <label><input type="checkbox" name="t" value="b" checked> 빈칸 (손글씨 답)</label>
+      <label><input type="checkbox" name="t" value="t" checked> 본문</label>
+      <label><input type="checkbox" name="t" value="m" checked> 여백 필기</label>
+    </div>
+    <h2 style="margin-top:14px">③ 자동 생성 문제 종류</h2>
+    <div class="chips">
+      <label><input type="checkbox" name="k" value="name" checked> 생약명</label>
+      <label><input type="checkbox" name="k" value="part" checked> 약용부위</label>
+      <label><input type="checkbox" name="k" value="origin" checked> 기원식물</label>
+      <label><input type="checkbox" name="k" value="fam" checked> 과(科)</label>
+    </div>
+    <div class="hint">성분·효능·개념 문제는 위 유형 선택만 따릅니다.</div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <label>문항 수 <select id="num"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="all">전체</option></select></label>
+      <label>순서 <select id="order"><option value="rand">랜덤</option><option value="seq">슬라이드 순</option></select></label>
+      <span class="stat">선택된 문제 풀: <b id="poolCount">0</b>문항</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="startBtn">문제 풀기 시작</button>
+    <button class="btn alt" id="wrongBtn">오답만 풀기 (<span id="wrongCount">0</span>)</button>
+    <button class="btn alt" id="noteBtn">오답노트 보기</button>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:14px">키보드: 1–4로 선택, Enter로 다음 문제 · 오답노트는 이 브라우저에 저장됩니다</p>
+</section>
+
+<section id="quiz" class="screen" hidden>
+  <div class="top"><span id="prog"></span><span id="scoreNow"></span><button class="btn small alt" id="quitBtn">그만하기</button></div>
+  <div class="barw"><div id="bar"></div></div>
+  <div class="card">
+    <div id="tags"></div>
+    <div id="qtext"></div>
+    <div id="opts"></div>
+    <div id="feedback" class="fb" hidden></div>
+    <button class="btn" id="nextBtn" hidden>다음 문제 →</button>
+  </div>
+</section>
+
+<section id="result" class="screen" hidden>
+  <div class="card">
+    <div class="big" id="resScore"></div>
+    <div class="pct" id="resPct"></div>
+    <div class="actions"><button class="btn home">처음으로</button><button class="btn alt" onclick="renderNote()">오답노트 보기</button></div>
+  </div>
+  <h2>이번에 틀린 문제</h2>
+  <div id="resList"></div>
+</section>
+
+<section id="note" class="screen" hidden>
+  <div class="card">
+    <h2>오답노트</h2>
+    <p class="hint">틀린 횟수가 많은 순으로 정렬됩니다. "오답만 풀기"에서 맞히면 자동으로 빠집니다.</p>
+    <div class="actions"><button class="btn" id="noteSolve">오답만 풀기</button><button class="btn alt home">처음으로</button><button class="btn warn" id="noteClear">전체 삭제</button></div>
+  </div>
+  <div id="noteList"></div>
+</section>
+
+</main>
+<script>
+// 생약 레코드: [자료(주차), 슬라이드, 과, 기원식물, 약용부위, 생약명, 한자, 빈칸필드(n=생약명, p=부위)]
+const RECORDS = [
+[5,5,'소철과','소철','종자','무환자(무루자)','無漏子','n'],
+[5,8,'은행나무과','은행나무','종자','은행','銀杏','n'],
+[5,8,'은행나무과','은행나무','잎','은행엽','銀杏葉','n'],
+[5,12,'소나무과','소나무','수피에서 얻는 삼출물','생송지','生松脂','n'],
+[5,13,'소나무과','잣나무','종자(외종피를 벗긴 배)','해송자','海松子','n'],
+[5,14,'측백나무과','측백나무','종자','백자인','柏子仁','p'],
+[5,14,'측백나무과','측백나무','잎','측백엽','側柏葉','p'],
+[5,15,'주목나무과','비자나무','종자','비자','榧子','p'],
+[5,16,'주목나무과','주목','나무껍질(수피)','주목','朱木','p'],
+[5,17,'주목나무과','개비자나무','종자','조비','粗榧','n'],
+[5,18,'마황과','마황','지상부','마황','麻黃','n'],
+[5,18,'마황과','마황','지하부(뿌리)','마황근','麻黃根','n'],
+[5,22,'백합과','둥굴레','뿌리줄기','옥죽','玉竹','n'],
+[5,23,'백합과','마늘','비늘줄기(인경)','대산','大蒜','n'],
+[5,24,'백합과','맥문동','뿌리의 팽대부(괴근)','맥문동','麥門冬','p'],
+[5,24,'백합과','박새','뿌리줄기','여로근','藜蘆根','n'],
+[5,25,'백합과','알로에','잎의 액즙을 농축 건조한 것','노회','蘆薈',''],
+[5,26,'백합과','은방울꽃','전초','영란','鈴蘭','n'],
+[5,26,'백합과','참나리','비늘줄기(인경)','백합','百合','n'],
+
+[6,3,'마과','마(참마)','뿌리줄기','산약','山藥','n'],
+[6,6,'벼과','갈대','뿌리줄기','노근','蘆根','n'],
+[6,6,'벼과','띠','뿌리줄기','모근','茅根','n'],
+[6,7,'벼과','율무','종자','의이인','薏苡仁','n'],
+[6,8,'야자과','빈랑자나무','종자','빈랑자','檳榔子','p'],
+[6,9,'천남성과','끼무릇','구경(알줄기)','반하','半夏','n'],
+[6,10,'천남성과','창포','뿌리줄기','창포','菖蒲','p'],
+[6,11,'천남성과','천남성','뿌리줄기','천남성','天南星','p'],
+[6,12,'사초과','향부자','덩이줄기(괴경)','향부자','香附子','p'],
+[6,13,'생강과','익지','열매','익지','益智','p'],
+[6,14,'생강과','강황','뿌리줄기','강황','薑黃','n'],
+[6,14,'생강과','강황','덩이뿌리','울금','鬱金','n'],
+[6,15,'생강과','생강','말리지 않은 뿌리줄기','생강','生薑','n'],
+[6,15,'생강과','생강','말린 뿌리줄기','건강','乾薑','n'],
+[6,16,'난초과','천마','덩이줄기(괴경)','천마','天麻','p'],
+[6,19,'버드나무과','내버들','나무껍질(수피)','수양피','',''],
+[6,20,'버드나무과','사시나무','나무껍질(수피)','백양피','白楊皮','n'],
+[6,21,'가래나무과','호두나무','종자','호도인','胡桃仁','n'],
+[6,22,'너도밤나무과','떡갈나무','수피','해피','槲皮','n'],
+[6,22,'너도밤나무과','밤나무','속껍질','율피','栗皮','n'],
+[6,23,'두충나무과','두충','수피','두충','杜仲','p'],
+[6,24,'뽕나무과','뽕나무','어린가지','상지','桑枝','n'],
+[6,24,'뽕나무과','뽕나무','잎','상엽','桑葉','n'],
+[6,24,'뽕나무과','뽕나무','열매','상심자','桑椹子','n'],
+[6,24,'뽕나무과','뽕나무','뿌리껍질','상백피','桑白皮','n'],
+[6,25,'삼과','대마(삼)','암그루의 꽃이삭이 달린 지상부','대마초','大麻草',''],
+[6,25,'삼과','대마(삼)','성숙한 씨(종자)','마인','麻仁',''],
+[6,26,'마디풀과','약용대황(금문계 4종)','뿌리줄기','대황','大黃',''],
+[6,28,'마디풀과','하수오','덩이뿌리','하수오','何首烏',''],
+[6,29,'목련과','목련','꽃봉오리','신이','辛夷','n'],
+[6,30,'오미자과','오미자','열매','오미자','五味子',''],
+[6,31,'오미자과','팔각회향','열매','팔각회향','八角茴香',''],
+[6,32,'녹나무과','계피나무','수피','계피','桂皮',''],
+[6,33,'녹나무과','녹나무','줄기 목부','장목','樟木','n'],
+[6,34,'미나리아재비과','일황련','뿌리줄기','황련','黃連',''],
+[6,35,'미나리아재비과','오두(바꽃)','모근','오두(천오)','川烏',''],
+[6,35,'미나리아재비과','오두(바꽃)','자근','부자','附子',''],
+[6,36,'미나리아재비과','으아리','뿌리','위령선','威靈仙','n'],
+[6,36,'미나리아재비과','승마','뿌리줄기','승마','升麻',''],
+[6,37,'미나리아재비과','복수초','뿌리','복수초근','福壽草根',''],
+[6,37,'미나리아재비과','할미꽃','뿌리','백두옹','白頭翁','n'],
+[6,38,'미나리아재비과','꿩의다리','지상부','당송초','唐松草','n'],
+[6,38,'미나리아재비과','노루귀','뿌리','장이세신','獐耳細辛',''],
+[6,38,'미나리아재비과','미나리아재비','전초','모랑초','毛茛草',''],
+[6,39,'매자나무과','삼지구엽초','지상부','음양곽','淫羊藿','n'],
+
+[7,2,'쥐방울과','동북족두리풀','뿌리','세신','細辛','n'],
+[7,3,'쥐방울과','쥐방울','뿌리','청목향','靑木香','n'],
+[7,3,'쥐방울과','쥐방울','과실(열매)','마두령','馬兜鈴','n'],
+[7,4,'목단과','작약','뿌리','작약','芍藥','p'],
+[7,4,'목단과','모란','뿌리껍질','목단피','牡丹皮','n'],
+[7,5,'차나무과','차나무','잎','다엽','茶葉','n'],
+[7,6,'차나무과','동백나무','종자유','동백유','',''],
+[7,7,'물레나물과','고추나물','지상부','소연교','小連翹','n'],
+[7,8,'양귀비과','양귀비','미숙 과실의 유액을 건조한 것','아편','阿片','n'],
+[7,9,'양귀비과','현호색','덩이줄기(괴경)','현호색','玄胡索','p'],
+[7,9,'양귀비과','애기똥풀','지상부','백굴채','白屈菜','n'],
+[7,10,'장미과','살구나무','종자','행인','杏仁','n'],
+[7,11,'장미과','복숭아나무','종자','도인','桃仁','n'],
+[7,11,'장미과','매실나무','미숙과실을 훈제한 것','오매','烏梅','n'],
+[7,12,'콩과','감초','뿌리·뿌리줄기','감초','甘草','p'],
+[7,13,'콩과','황기','뿌리','황기','黃芪','p'],
+[7,14,'콩과','회화나무','꽃봉오리','괴화','槐花','n'],
+[7,14,'콩과','고삼','뿌리','고삼','苦參','p'],
+[7,15,'콩과','초결명','종자','결명자','決明子','p'],
+[7,15,'콩과','센나','잎','센나엽','','p'],
+[7,16,'콩과','칡','뿌리','갈근','葛根','n'],
+[7,16,'콩과','칡','꽃','갈화','葛花',''],
+[7,17,'코카나무과','코카나무','잎','코카엽','','p'],
+[7,18,'대극과','대극','뿌리','대극','大戟','p'],
+[7,18,'대극과','광대싸리','잎·뿌리','일엽추','一葉萩','n'],
+[7,19,'운향과','귤나무','성숙 과피','진피','陳皮','n'],
+[7,19,'운향과','귤나무','미숙 과피','청피','靑皮','n'],
+[7,20,'운향과','운향','전초','운향','','p'],
+[7,20,'운향과','산초(초피)','미숙과실','산초','山椒','p'],
+[7,21,'운향과','오수유','미숙과실','오수유','吳茱萸','p'],
+[7,21,'운향과','탱자나무','미숙과실','지실','枳實','p'],
+[7,22,'운향과','황벽나무','수피','황백','黃柏','n'],
+[7,23,'갈매나무과','갈매나무','성숙 열매','서리자','鼠李子','n'],
+[7,24,'갈매나무과','대추나무','성숙 열매','대조(대추)','大棗','n'],
+[7,24,'갈매나무과','묏대추','씨(종자)','산조인','酸棗仁','n'],
+[7,24,'갈매나무과','헛개나무','성숙 열매(자루)','지구자','枳椇子','n'],
+[7,25,'무궁화과','목화','종자','면실','綿實','n'],
+[7,25,'무궁화과','무궁화','꽃','목근화','木槿花','n'],
+[7,25,'무궁화과','무궁화','수피','목근피','木槿皮','n'],
+[7,26,'정향나무과','정향나무','미개화 꽃봉오리','정향','丁香','p'],
+[7,27,'희수나무과','희수','뿌리·열매','희수','喜樹','p'],
+[7,28,'두릅나무과','오갈피나무','수피·근피','오가피','五加皮','n'],
+[7,29,'두릅나무과','인삼','4–7년근을 건조한 것','백삼','白蔘',''],
+[7,29,'두릅나무과','인삼','6년근을 쪄서 말린 것(증포)','홍삼','紅蔘',''],
+[7,30,'두릅나무과','독활(땅두릅)','뿌리','독활','獨活','p'],
+[7,30,'두릅나무과','두릅나무','뿌리·줄기 껍질','총목피','楤木皮','n'],
+[7,31,'미나리과','신선초(명일엽)','전초','명일엽','明日葉','n'],
+[7,32,'미나리과','참당귀','뿌리','당귀','當歸','p'],
+[7,32,'미나리과','일당귀','뿌리','일당귀','','p'],
+[7,33,'미나리과','강활','뿌리','강활','羌活','p'],
+[7,33,'미나리과','천궁','뿌리줄기(근경)','천궁','川芎','p'],
+[7,33,'미나리과','병풀','지상부','적설초','積雪草','n'],
+[7,35,'현삼과','디기탈리스','잎','디기탈리스엽','',''],
+[7,36,'도라지과','도라지','뿌리','길경','桔梗','n'],
+[7,37,'국화과','사철쑥','지상부','인진호','茵蔯蒿','n'],
+[7,38,'국화과','쑥','잎','애엽','艾葉','p'],
+[7,38,'국화과','개똥쑥','전초','청호','靑蒿','p'],
+];
+
+// 약용부위 오답 후보
+const PARTS = ['종자','잎','뿌리','뿌리줄기','수피','열매','꽃봉오리','지상부','전초','비늘줄기(인경)','덩이줄기(괴경)','구경(알줄기)','덩이뿌리','뿌리껍질','미숙과실','꽃','어린가지','줄기 목부','성숙 과피'];
+
+</script>
+<script>
+// [자료, 슬라이드, 유형(b=빈칸 t=본문 m=필기), 문제, 정답, [오답3], 해설]
+const CUSTOM = [
+// ===== 5주차 자료 =====
+[5,3,'b','꽃식물문(현화식물)은 꽃이 생기고 무엇이 형성되는가?','종자',['포자','배우체','엽록체'],'꽃식물문: 꽃이 생기고 [종자]가 형성된다. 대부분의 약용식물이 꽃식물문에 속한다.'],
+[5,3,'t','꽃식물문의 구성으로 옳은 것은?','나자식물아문 + 피자식물아문',['조류 + 균류','지의류 + 양치식물','단자엽식물 + 균류'],'꽃식물문 = 나자식물아문 + 피자식물아문. 조류·균류·지의류·양치식물은 민꽃식물이다.'],
+[5,4,'b','나자식물에 대한 설명으로 옳은 것은? "____는 되지만 ____가 되지 않음"','종자는 되지만 열매가 되지 않음',['열매는 되지만 종자가 되지 않음','포자는 되지만 종자가 되지 않음','꽃은 피지만 포자가 되지 않음'],'나자식물은 종자가 과피에 싸이지 않고 노출되어 있어 [종자]는 되지만 [열매]가 되지 않는다.'],
+[5,4,'t','나자식물에서 도관(물관) 대신 발달한 통도조직은?','가도관',['체관','사관','유관'],'나자식물: 형성층이 있고, 도관 대신 가도관이 발달한다.'],
+[5,4,'m','필기: 나자식물(Gymnospermae)을 우리말로 부르는 이름은?','겉씨식물',['속씨식물','민꽃식물','홀씨식물'],'필기: 나자식물 = 겉씨식물(종자가 밖으로 노출).'],
+[5,4,'t','다음 중 나자식물아문에 속하지 않는 과는?','백합과',['소철과','마황과','측백나무과'],'나자식물아문: 소철과·은행나무과·소나무과·측백나무과·주목나무과·마황과. 백합과는 단자엽식물(피자식물)이다.'],
+[5,5,'m','필기: 소철 잎의 "혁질"이란 어떤 뜻인가?','가죽 같은 질감',['털이 많은 질감','물기가 많은 질감','종이처럼 얇은 질감'],'필기: 혁질 = 가죽같은. 꽃의 "정생"은 가지 끝에 피는 것.'],
+[5,5,'m','필기: 소철 꽃이 "정생"한다는 의미는?','가지 끝에 핀다',['잎겨드랑이에 핀다','줄기 중간에 핀다','땅속에서 핀다'],'필기: 정생 = 가지 끝에 핌.'],
+[5,6,'b','소철 종자의 cycasin은 어떤 화합물이며 어떤 성질을 갖는가?','청산배당체로서 유독하며 발암성이 있다',['강심배당체로서 심장을 강하게 한다','steroidal saponin으로 계면활성 작용을 한다','flavonoid로서 항산화 작용을 한다'],'cycasin은 [청산배당체]로서 유독하며 발암성이 있다.'],
+[5,6,'m','소철(무환자·무루자)에 대한 설명으로 옳지 않은 것은?','독성이 없어 의약품으로 널리 쓰인다',['통경·수렴약으로 이용된다','cycasin·neocycasin을 함유한다','생쥐 복수암에 대한 억제작용이 보고되었다'],'cycasin이 유독·발암성이 있어 필기에 "의약품 사용 X"라고 적혀 있다.'],
+[5,6,'t','소철 종자의 배당체 성분이 아닌 것은?','choline',['cycasin','neocycasin','macrozamin'],'배당체: cycasin, neocycasin, macrozamin. choline·trigonelline은 단백질 항목에 있다.'],
+[5,7,'t','은행나무의 분류학적 특징으로 옳은 것은?','세계에 1목 1과 1속 1종',['세계에 9속 약 200종','1속 40여 종','5속 15종'],'은행나무는 중국 원산으로 세계에 1목 1과 1속 1종이다.'],
+[5,7,'m','은행나무가 "자웅이주"라는 것의 의미는?','암그루와 수그루가 따로 있다',['한 꽃에 암술과 수술이 함께 있다','한 그루에 암꽃과 수꽃이 함께 핀다','꽃이 피지 않고 포자로 번식한다'],'필기: 자웅이주 = 암그루, 수그루 따로 존재.'],
+[5,8,'t','은행 외종피에서 만지면 염증·알레르기를 일으키는 성분은?','ginkgoic acid, bilobol',['ginkgolide, bilobalide','kaempferol, quercetin','cycasin, macrozamin'],'외종피: ginkgoic acid, bilobol, ginkgol → 만지면 염증, 알레르기 유발.'],
+[5,8,'t','은행잎의 terpenoid 성분은?','ginkgolide, bilobalide',['ginkgetin','ginkgoic acid, bilobol','kaempferol, isorhamnetin'],'잎: flavonoid(kaempferol·quercetin·isorhamnetin 배당체), biflavonoid(ginkgetin), terpenoid(ginkgolide, bilobalide).'],
+[5,8,'m','필기: flavonoid의 기본 골격은?','C6-C3-C6',['C6-C3','C6-C1','(C6-C3)×2'],'필기: flavonoid = C6-C3-C6. 참고로 lignan은 (C6-C3)×2.'],
+[5,9,'t','은행 종자(은행)의 효능은?','진해·거담작용',['활혈작용','발한작용','사하작용'],'종자 — 진해·거담, 잎 — 활혈(혈액순환 개선).'],
+[5,9,'t','은행잎(은행엽)의 효능은?','활혈작용(혈액순환 개선)',['진해·거담작용','제한작용','구충작용'],'잎 — 활혈작용. 은행엽 엑기스는 서독에서 혈관장애 치료제로 쓰였다.'],
+[5,9,'m','필기: "진해"와 "거담"의 의미를 바르게 짝지은 것은?','진해=기침을 멎게 함, 거담=가래 배출',['진해=가래 배출, 거담=기침을 멎게 함','진해=땀을 냄, 거담=열을 내림','진해=통증 완화, 거담=염증 완화'],'필기: 진해 = 기침 멎게, 거담 = 가래 배출.'],
+[5,10,'b','은행엽 엑기스의 유효 성분은 무엇과 무엇의 혼합물인가?','terpene lactone와 flavonoid',['alkaloid와 tannin','saponin과 lignan','anthraquinone과 coumarin'],'은행엽 엑기스 유효 성분: [terpene lactone]와 [flavonoid]의 혼합물.'],
+[5,10,'t','표준화된 은행잎 추출물(EGb 761)의 함량 비율은?','terpene lactones 5–7%, flavonoids 22–27%',['terpene lactones 22–27%, flavonoids 5–7%','terpene lactones 1–2%, flavonoids 50%','terpene lactones 30%, flavonoids 30%'],'표준화된 은행잎 추출물: (5–7%) terpene lactones, (22–27%) flavonoids.'],
+[5,10,'t','은행엽 엑기스의 용도가 아닌 것은?','구충',['말초순환장애','기억력 회복','고혈압 예방'],'용도: 말초순환장애, 기억력 회복, 고혈압 예방.'],
+[5,10,'m','필기: 은행잎 추출물에 대한 설명으로 옳은 것은?','나라마다 의약품/건기식 구분이 다르며 우리나라는 둘 다 있다',['전 세계 모두 의약품으로만 허가된다','우리나라에서는 건강기능식품으로만 판매된다','임상을 통해 효과가 명확히 입증되었다'],'필기: 나라마다 의약품·건기식 구분 다름(우리나라는 둘 다 있음), 임상을 통한 효과는 애매함.'],
+[5,11,'t','소나무를 "적송"이라 부르는 이유는?','줄기 윗부분이 적색이어서',['잎이 붉게 물들어서','열매가 붉어서','수지가 붉은색이어서'],'소나무: 상록침엽고목, 줄기 윗부분이 적색이어서 적송이라고 한다.'],
+[5,13,'t','잎이 침형이며 5개씩 뭉쳐나는 나무는?','잣나무',['소나무','측백나무','비자나무'],'잣나무: 잎이 5개씩 뭉쳐남. 소나무는 2개씩.'],
+[5,12,'t','생송지를 수증기 증류하여 얻는 정유의 주성분은?','α-, β-pinene',['abietic acid, pimaric acid','ginkgolide','cinnamic aldehyde'],'정유 — terpene(α-, β-pinene), 수지(rosin) — abietic acid·pimaric acid.'],
+[5,12,'t','생송지에서 얻은 수지(rosin)의 성분은?','abietic acid, pimaric acid',['α-, β-pinene','thujone, fenchone','oleic acid, linoleic acid'],'수지(rosin): abietic acid, pimaric acid → 반창고 점착기초제, 광택제, 제지.'],
+[5,12,'t','소나무 정유(α-, β-pinene)의 용도는?','피부자극약(류마티스·신경통·가려움증 외용)',['반창고 점착기초제','구충약','혈관장애 치료제'],'정유: 피부자극약 — 류마티스, 신경통, 가려움증 등에 외용. 수지는 반창고 점착기초제 등.'],
+[5,12,'m','필기: 수지(rosin)의 다른 이름은?','송진(천연고체수지)',['송화','송절','송엽'],'필기: 수지(rosin) = 송진, 천연고체수지.'],
+[5,13,'t','해송자 지방유의 주성분은?','oleic acid, linoleic acid 등 불포화지방산',['palmitic acid, stearic acid 등 포화지방산','abietic acid','ginkgoic acid'],'해송자: 지방유(73.9%) — oleic acid, linoleic acid 등 불포화지방산, 단백질 약 15%.'],
+[5,14,'t','측백엽(側柏葉)의 효능은?','지사·지혈·류마티스·신경통',['자양강장','구충','발한'],'백자인 — 자양강장약, 측백엽 — 지사·지혈·류마티스·신경통.'],
+[5,14,'t','측백나무 잎의 특징은?','인편상, 손바닥 모양이며 앞뒤 구별이 없다',['침형이며 5개씩 뭉쳐난다','부채 모양으로 2열로 찢어진다','선형이며 끝이 뾰족하다'],'측백나무 잎: 인편상, 손바닥 편모양이며 앞뒤 구별이 없음.'],
+[5,15,'t','비자(종자를 볶은 분말)의 용도는?','구충약·식용',['항종양제','혈관장애 치료제','발한제'],'비자: 종자를 볶은 분말 → 구충약·식용.'],
+[5,16,'t','주목나무에서 분리된 항암 성분은?','taxol',['taxine','sciadopitysin','harringtonine'],'주목 잎: alkaloid(taxine, taxinine), flavonoid(sciadopitysin), terpene(taxol). 나무껍질 — 항종양제.'],
+[5,16,'m','필기: taxol은 어떤 계열의 화합물인가?','diterpene',['monoterpene','sesquiterpene','triterpene'],'필기: taxol 구조 옆에 "Diterpene". 최초로 분리된 항암제 계열 중 하나로 주목나무에서 분리.'],
+[5,16,'m','필기: 주목 유래 항종양제가 효과적인 암으로 적힌 것은?','난소암, 유방암, 폐암',['만성골수성 백혈병','간암, 위암','피부암, 뇌종양'],'필기: 항종양제 — 난소암, 유방암, 폐암에 효과적.'],
+[5,17,'t','개비자나무 잎·줄기의 항암 alkaloid는?','harringtonine, homoharringtonine',['taxol, taxine','ephedrine, pseudoephedrine','aconitine, mesaconitine'],'개비자나무: alkaloid(cephalotoxine, harringtonine, homoharringtonine) → 백혈병 등 항암제.'],
+[5,17,'m','필기: 개비자나무 alkaloid가 쓰이는 백혈병의 종류는?','만성골수성 백혈병',['급성림프구성 백혈병','소아 백혈병','털세포 백혈병'],'필기: 분리된 alkaloid → 백혈병 등 항암제 (만성골수성 백혈병).'],
+[5,17,'t','조비(粗榧)의 한방 용도는?','구충제(비자 대용)',['발한제','강심제','지혈제'],'조비: 구충제(한방, 비자 대용).'],
+[5,18,'t','마황의 잎에 대한 설명으로 옳은 것은?','퇴화된 인편상으로 마디에 대생한다',['침형이며 2개씩 난다','다육질이며 가시가 있다','부채꼴이며 2열로 찢어진다'],'마황: 잎은 퇴화된 인편상으로 마디에 대생. 필기: 인편상 = 작고 납작.'],
+[5,19,'t','마황 지상부의 주성분은?','ephedrine, pseudoephedrine',['ephedradine A, B, C','cycasin','harringtonine'],'지상부 — ephedrine, methylephedrine, pseudoephedrine / 지하부 — ephedradine A, B, C.'],
+[5,19,'t','마황근(지하부)의 효능은?','제한작용(땀을 멈춤)',['발한작용','기관지확장','진해거담'],'지상부 — 발한·진해거담·기관지확장, 지하부 — 제한작용.'],
+[5,19,'m','필기: 마황 지상부와 지하부 효능의 관계는?','서로 반대작용(발한 ↔ 제한)',['같은 작용이며 지하부가 더 강하다','지하부는 효능이 없다','둘 다 사하작용을 한다'],'필기: 지상부(발한)와 지하부(제한)는 반대작용.'],
+[5,19,'m','필기: ephedrine을 환원하면 생성되는 마약류는?','methamphetamine',['epinephrine','pseudoephedrine','morphine'],'필기: ephedrine → (환원) → methamphetamine(마약).'],
+[5,21,'b','단자엽식물과 쌍자엽식물의 엽맥을 바르게 짝지은 것은?','단자엽: 평행맥, 쌍자엽: 망상맥',['단자엽: 망상맥, 쌍자엽: 평행맥','단자엽: 차상맥, 쌍자엽: 평행맥','둘 다 망상맥'],'엽맥: 단자엽(평행맥), 쌍자엽(망상맥).'],
+[5,21,'t','다음 중 단자엽식물강에 속하지 않는 과는?','버드나무과',['택사과','야자과','난초과'],'단자엽: 택사과·백합과·수선화과·마과·붓꽃과·벼과·야자과·천남성과·부들과·사초과·생강과·난초과. 버드나무과는 쌍자엽.'],
+[5,22,'t','둥굴레(옥죽)의 convallamarin·convallarin은 어떤 성분인가?','강심배당체',['청산배당체','유황화합물','alkaloid'],'둥굴레: convallamarin·convallarin, polygonatum-fructan → 강심배당체.'],
+[5,23,'t','마늘 특유의 향을 내는 성분은?','allicin',['alliin','alliinase','pyruvic acid'],'alliin(무색·무취) → alliinase 작용 → allicin(마늘 특유의 향) + pyruvic acid + NH₃.'],
+[5,23,'t','마늘에서 alliin을 allicin으로 바꾸는 효소는?','alliinase',['emulsin','myrosinase','lipase'],'alliin →(alliinase)→ allicin.'],
+[5,24,'t','박새(여로근)의 현재 주된 용도는?','피부병 외용제',['강심제','구충제','자양강장제'],'박새: alkamine계 alkaloid(veratramine, veratrine), 최토·혈압강하·진통 → 현재는 피부병 외용제.'],
+[5,24,'t','맥문동의 용도는?','점활성 소염·진해·거담·지갈약',['피부병 외용제','사하제','구충제'],'맥문동: 당, β-sitosterol, steroidal saponin → 점활성 소염·진해·거담·지갈약.'],
+[5,25,'b','노회(알로에)의 주된 약효로, 임산부·치질환자에게 사용이 금지되는 작용은?','사하작용',['발한작용','강심작용','지혈작용'],'알로에: [사하작용] (단, 임산부, 치질환자 사용금지).'],
+[5,25,'t','노회의 anthrone 배당체 성분은?','barbaloin',['emodin','aloesin','chrysophanol'],'anthrone 배당체(barbaloin, aloinoside), anthraquinone(emodin, chrysophanol), benzopyron 유도체(aloesin, aloenin).'],
+[5,25,'t','한국 건강기능식품 원료로 등록된 알로에 종이 아닌 것은?','A. ferox',['A. barbadensis (= vera)','A. arborescens','A. saponaria'],'노회의 기원식물로 소개된 것은 Aloe ferox이고, 건기식 원료는 A. barbadensis(vera), A. arborescens, A. saponaria.'],
+[5,26,'t','은방울꽃(영란)의 convallatoxin은 어떤 성분인가?','강심배당체',['청산배당체','steroidal saponin','유황화합물'],'은방울꽃: convalloside, convallatoxin, convallarin → 강심배당체.'],
+[5,26,'t','참나리(백합)의 용도는?','진해·소염·이뇨·진정',['사하·항균','발한·해열','구충·살충'],'참나리: starch, protein, lilioside, colchicine → 진해·소염·이뇨·진정.'],
+
+// ===== 6주차 자료 =====
+[6,3,'b','산약(마)의 성분 중 dioscin, diosgenin이 속하는 계열은?','steroidal saponin',['triterpenoid saponin','강심배당체','isoquinoline alkaloid'],'산약 성분: starch, 점액성 다당, [steroidal saponin](dioscin, diosgenin).'],
+[6,3,'m','필기: saponin의 성질로 적힌 것은?','계면활성제 성분',['색소 성분','방향 성분','감미 성분'],'필기: steroidal saponin — 계면활성제 성분.'],
+[6,3,'t','산약의 용도는?','보폐·보신·익정·자양강장',['사하·항균','진통·진경','구충·살충'],'산약: 보폐, 보신, 익정, 자양강장.'],
+[6,4,'t','steroidal saponin의 식물-성분 연결이 옳지 않은 것은?','맥문동 — timosaponin',['마(산약) — dioscin, diosgenin','천문동 — smilagenin','명감나무(토복령) — smilax saponin'],'맥문동 — ophiopogonin, 지모 — timosaponin.'],
+[6,4,'m','필기: diosgenin(스테로이드 골격)의 고리 구성은?','고리 4개: 육각 3개(A·B·C) + 오각 1개(D)',['고리 3개: 모두 육각','고리 5개: 육각 4개 + 오각 1개','고리 4개: 모두 육각'],'필기: 링 4개 / A, B, C 육각 / D 오각.'],
+[6,4,'t','steroidal saponin이 중요한 이유로 슬라이드에 제시된 것은?','스테로이드 호르몬의 식물 원료',['항암제의 원료','마약류의 원료','감미료의 원료'],'steroidal saponin — 스테로이드 호르몬의 식물 원료.'],
+[6,5,'t','벼과 식물 줄기의 특징은?','원주형이며 마디가 있고 속이 비어 있다',['3개의 모서리가 있다','목질로 분지하지 않는다','유액이 나온다'],'벼과 줄기: 원주형, 군데군데 마디가 있고 속이 비어 있음. 3개 모서리는 사초과.'],
+[6,6,'m','필기: "지갈"의 의미는?','갈증 해소',['땀을 멈춤','설사를 멈춤','기침을 멈춤'],'필기: 지갈 = 갈증해소.'],
+[6,6,'t','노근(갈대 뿌리줄기)의 용도는?','소염·지갈·해열·이뇨',['이뇨·지혈','거담·진해·진토','조충 구제'],'노근: 소염·지갈·해열·이뇨. 모근(띠): 이뇨·지혈.'],
+[6,6,'t','모근(띠 뿌리줄기)의 용도는?','이뇨·지혈',['소염·지갈·해열·이뇨','방향성 건위','진정·진경'],'모근: 이뇨·지혈.'],
+[6,7,'t','의이인(율무)의 용도는?','소염·이뇨·배농',['거담·진해·진토','조충 구제','강심'],'의이인: 전분, 단백질, 지방, coixenolide → 소염, 이뇨, 배농. 필기: 배농 = 농을 배출.'],
+[6,8,'t','빈랑자의 alkaloid 성분과 효능을 바르게 연결한 것은?','arecoline — 조충 구제약',['asarone — 방향성 건위','gastrodin — 진정','berberine — 고미건위'],'빈랑자: alkaloid(arecoline, arecaidine, guvacine) → 조충 구제약, 지사약, 수렴·건위약.'],
+[6,9,'t','반하를 법제 후 사용하는 이유는?','생것은 아린맛과 독성이 있어서',['너무 달아서','쉽게 부패해서','유효성분이 너무 적어서'],'반하: 생것은 아린맛이 있어 법제 후 사용. 필기: 천남성과는 독성 식물이 많아 법제해야 됨.'],
+[6,9,'t','반하(半夏)의 용도는?','거담제·진해제·진토제',['방향성 건위제','강심제','구충제'],'반하: 거담제, 진해제, 진토제.'],
+[6,9,'t','천남성과 꽃의 특징은?','육수화서, 불염포',['두상화서','산형화서','총상화서'],'천남성과: 꽃 — 육수화서, 불염포. 독성 식물이 많음.'],
+[6,10,'t','창포의 주요 정유 성분은?','asarone',['cyperol','gastrodin','arecoline'],'창포: 정유(asarone) → 방향성 건위제, 구토제, 입욕제.'],
+[6,12,'t','3대 단자엽식물과에 해당하지 않는 것은?','백합과',['사초과','난과','벼과'],'사초과는 난과·벼과와 함께 3대 단자엽식물과.'],
+[6,12,'t','줄기와 잎 모두 3개의 모서리가 있는 과는?','사초과',['벼과','생강과','난초과'],'사초과: 줄기와 잎 모두 3개 모서리가 있으며 길고 가는 선형.'],
+[6,12,'b','향부자의 약용부위인 "덩이줄기"를 한자어로 무엇이라 하나?','괴경',['구경','인경','괴근'],'덩이줄기([괴경]) → 향부자. 구경=알줄기, 인경=비늘줄기, 괴근=덩이뿌리.'],
+[6,12,'t','향부자의 용도는?','간기능장애·위통·복통·통경, 건위·소화',['조충 구제','강심·이뇨','진정·진경'],'향부자: 정유(cyperol, cyperene) → 간기능장애·위통·복통·통경, 건위·소화.'],
+[6,13,'t','익지의 용도는?','방향성 고미건위약, 정장약, 구강청량제',['간장염·담도염','진토·진해','강장·고혈압'],'익지: 방향성 고미건위약, 정장약, 구강청량제.'],
+[6,14,'t','강황의 황색 색소 성분은?','curcumin',['gingerol','shogaol','nootkatone'],'강황: 황색 색소(curcumin) → 방향성 건위제, 간장염·담도염·담석증·황달.'],
+[6,15,'t','gingerol이 탈수(dehydration)되어 생성되는 성분은?','shogaol',['zingerone','zingiberol','curcumin'],'Gingerol →(dehydration)→ Shogaol →(degradation)→ Zingerone.'],
+[6,15,'m','필기: gingerol이 분해되어 zingerone이 될 때의 맛 변화는?','매운맛이 사라지고 단맛이 증가',['매운맛이 더 강해짐','쓴맛이 증가','신맛이 증가'],'필기: 매운맛 사라짐, 단맛 증가.'],
+[6,16,'t','천마의 재배 방법으로 옳은 것은?','어린 덩이줄기를 담자균과 함께 참나무에 이식',['종자를 직파','꺾꽂이','접붙이기'],'천마는 기생란. 어린 덩이줄기를 담자균과 함께 참나무에 이식해 2년 정도 땅에 묻어 재배.'],
+[6,16,'t','천마의 주요 성분은?','gastrodin',['curcumin','salicin','cyperol'],'천마: gastrodin, gastrodioside, p-hydroxybenzyl methyl ether.'],
+[6,18,'t','피자식물아문에 대한 설명으로 옳지 않은 것은?','밑씨가 노출되어 있어 열매가 생기지 않는다',['약용식물의 대다수가 속한다','단자엽식물과 쌍자엽식물로 분류된다','밑씨가 씨방에 싸여 있어 수정 후 열매가 된다'],'피자식물: 밑씨가 씨방에 싸여 있어 수정 후 열매가 됨.'],
+[6,19,'b','내버들 수피에 함유된, 버드나무과 특유의 성분은?','salicin',['juglone','gastrodin','morin'],'버드나무과: salicin·populin(benzoylsalicin)이 특유 성분. 수피(… [salicin], epicatechin, tannin).'],
+[6,19,'m','필기: aspirin과 관련하여 옳은 것은?','버드나무 껍질에서 처음 분리된 salicin이 원형',['주목 나무껍질에서 분리','양귀비 유액에서 분리','은행잎에서 분리'],'salicin → saligenin → aspirin. 필기: 버드나무 껍질에서 처음 분리.'],
+[6,19,'t','버드나무 씨 아랫부분의 긴 털과 관련된 설명은?','바람·물로 이동하며 꽃가루 알레르기 원인이 된다',['곤충을 유인한다','독성 성분을 분비한다','수분을 저장한다'],'씨 아랫부분에 긴 털 — 바람·물로 이동, 꽃가루 알레르기 원인.'],
+[6,21,'t','호두나무 덜 익은 과피의 성분으로 allelopathy와 관련된 것은?','juglone',['salicin','gutta percha','morin'],'덜 익은 과피: hydrojuglone, juglone. 필기: hydrojuglone →(산화)→ juglone, 주변식물 생장 억제.'],
+[6,21,'t','Allelopathy의 정의로 옳은 것은?','한 생물이 화학물질을 발산해 다른 생물에 직간접적으로 영향을 미치는 현상',['두 생물이 서로 이익을 주고받는 공생','식물이 빛을 향해 자라는 현상','곤충이 꽃가루를 옮기는 현상'],'Allelopathy: 한 생물이 화학물질을 생성하여 발산함으로써 다른 생물체에 직간접적으로 미치는 현상.'],
+[6,21,'m','필기: hydrojuglone이 juglone으로 바뀌는 반응은?','산화',['환원','가수분해','탈수'],'필기: hydrojuglone →(산화)→ juglone.'],
+[6,21,'t','호도인의 한방 용도는?','자양강장·건위·발기부전',['사하·항균','진해·이뇨','구충'],'호도인: 자양강장, 건위, 발기부전.'],
+[6,22,'t','떡갈나무(해피)의 용도는?','수렴제, 도토리묵',['구충제','강심제','발한제'],'떡갈나무: 수피(다량의 tannin·quercitrin), 열매(tannin, 전분) → 수렴제, 도토리묵.'],
+[6,23,'t','두충에 함유된 고무질 성분(gum 화합물)은?','gutta percha',['latex','juglone','morin'],'두충: gutta percha, lignan 배당체(pinoresinol diglucoside), iridoid 배당체(aucubin).'],
+[6,23,'t','두충의 한방 용도는?','강장약·요통·관절염·근무력증',['사하·항균','진해·거담','지혈·지사'],'두충: 강장약·요통·관절염·근무력증. 최근 lignan의 항산화·혈압강하 작용 입증.'],
+[6,23,'m','필기: lignan의 기본 골격은?','(C6-C3)×2',['C6-C3-C6','C6-C1','C5 ×4'],'필기: lignan = C6-C3 두 개가 결합한 구조.'],
+[6,24,'t','상엽(뽕잎)의 성분과 효능은?','다당류(moran A) — 혈당강하',['mulberrin — 진해·이뇨','anthocyanin — 자양·보혈','morin — 류마티스'],'상지 — morin(류마티스·신경통), 상엽 — moran A(혈당강하), 상심자 — anthocyanin(자양·보혈·발모), 상백피 — mulberrin(진해·이뇨·해열).'],
+[6,24,'t','상백피의 효능은?','진해·이뇨·해열',['혈당강하','자양·보혈·발모','류마티스·신경통'],'상백피: prenylflavone(mulberrin) → 진해·이뇨·해열(급성기관지염, 폐기종, 부종, 고혈압).'],
+[6,25,'b','대마초의 환각성 주성분(Δ9-THC)의 이름은?','tetrahydrocannabinol',['cannabidiol','cannabinol','morphine'],'대마초 — [tetrahydrocannabinol](Δ9-THC, Δ8-THC), cannabinoid(cannabinol, cannabidiol).'],
+[6,25,'t','마인(麻仁)의 한방 용도는?','변비치료제',['진통제','마취제','지혈제'],'마인: 지방유 → 한방 변비치료제. 대마초는 의약품 용도가 거의 없음.'],
+[6,25,'t','THC 의존성에 대한 설명으로 옳은 것은?','정신적 의존성 > 신체적 의존성',['신체적 의존성 > 정신적 의존성','의존성이 전혀 없다','신체적 의존성만 있다'],'대량: 환각·망상, 정신적 의존성 > 신체적 의존성.'],
+[6,26,'t','한국 특산인 대황 기원식물은?','장군풀 (R. coreanum)',['약용대황 (R. officinale)','금문대황 (R. palmatum)','당고트대황 (R. tanguticum)'],'금문계 4종: 약용대황, 금문대황, 당고트대황, 장군풀(R. coreanum, 한국 특산).'],
+[6,27,'b','대황의 주된 용도로 "____·항균·이담 작용"의 빈칸은?','사하',['발한','강심','진해'],'대황 용도: [사하]·항균·이담 작용.'],
+[6,27,'t','대황의 사하 유효 성분은?','sennoside A–F (dianthrone 배당체)',['chrysophanol','gallic acid','rhein 단독'],'사하 유효 성분: dianthrone 배당체 sennoside A–F, rhatannin — 두 개의 anthrone이 결합한 구조.'],
+[6,26,'t','마디풀과 식물이 대부분 함유하는 화합물 계열은?','anthraquinone계·tannin계',['tropane alkaloid','강심배당체','steroidal saponin'],'마디풀과: 대부분 anthraquinone계·tannin계 화합물 함유.'],
+[6,28,'m','필기: 하수오와 육안 구별이 어려운 유사생약은?','백수오 (큰조롱, 박주가리과)',['대황 (마디풀과)','위령선 (미나리아재비과)','천마 (난초과)'],'필기: 유사생약 백수오 — 식물명 큰조롱(Cynanchum wilfordii), 박주가리과. 과가 다르고 육안 구별 어려움.'],
+[6,28,'t','하수오의 한방 용도는?','보혈·강장·완하',['진통·흥분·강심','발한·해열','구충'],'하수오: 보혈·강장·완하. 성분 TSG(tetrahydroxystilbene glucoside).'],
+[6,29,'t','쌍떡잎식물 중 가장 원시적인 식물로 보는 과는?','목련과',['국화과','콩과','장미과'],'목련과: 쌍떡잎식물 중 가장 원시적인 식물로 봄.'],
+[6,29,'t','신이(辛夷)의 용도는?','두통·비염·축농증',['자양·강장·피로회복','방향성 건위','진통·흥분'],'신이: 정유(cineole), lignan → 두통·비염·축농증.'],
+[6,29,'t','목련과 후박(수피)의 성분은?','magnolol, honokiol',['anethole, anisatin','cinnamic aldehyde','berberine'],'후박: 목련과 수피(magnolol, honokiol) — 한후박(녹나무과)과 구별.'],
+[6,30,'b','오미자의 성분 schisandrin A–C, gomisin A–H는 어떤 계열인가?','lignan',['flavonoid','alkaloid','coumarin'],'오미자 성분: 정유, [lignan](schisandrin A–C, gomisin A–H).'],
+[6,30,'t','오미자의 용도는?','자양·강장·피로회복·진해',['두통·비염','사하','구충·살충'],'오미자: 자양·강장·피로회복·진해. 필기: 간에 좋음.'],
+[6,31,'t','팔각회향의 주성분은?','anethole',['anisatin','camphor','eugenol'],'팔각회향: 정유 약 5% (주성분 anethole).'],
+[6,31,'t','팔각회향과 외형이 비슷해 오용에 주의해야 하는 유독 식물과 그 독성분은?','붓순나무 — anisatin',['녹나무 — camphor','목련 — magnolol','계피나무 — cinnamic aldehyde'],'붓순나무: 열매가 팔각회향과 비슷해 오용 주의, 독성 anisatin.'],
+[6,32,'t','계피의 주요 정유 성분은?','cinnamic aldehyde',['camphor','anethole','safrole'],'계피: 정유 1–3% (cinnamic aldehyde, cinnamic alcohol).'],
+[6,32,'t','품질이 가장 우수한 계피로 소개된 것은?','실론계피 (C. verum)',['중국계피 (C. cassia)','베트남계피','일본계피'],'실론계피 C. verum(스리랑카, 최우수), 중국계피 C. cassia(한국 수입).'],
+[6,33,'t','녹나무(장목)에서 얻는 대표 성분은?','camphor',['cinnamic aldehyde','anethole','eugenol'],'녹나무: 정유 약 1% — (+)-camphor. 잎·장목은 camphor 제조 원료.'],
+[6,34,'b','황련(일황련 뿌리줄기)의 주성분(4–7%)은?','berberine',['aconitine','protoanemonin','magnoflorine'],'황련 성분: [berberine](4–7%), coptisine, jateorrhizine, palmatine.'],
+[6,34,'t','황련의 용도로 옳지 않은 것은?','강심·이뇨',['소염성 고미건위','오관(눈·코·입·혀·귀)의 염증','항균(화상)'],'황련: 소염성 고미건위·위염·위통, 오관의 염증, 항균(화상).'],
+[6,34,'t','미나리아재비과 지상부에서 피부 수포를 일으키는 성분은?','protoanemonin',['berberine','aconitine','cimigenol'],'지상부: protoanemonin (피부 수포).'],
+[6,35,'b','오두·부자의 맹독 성분 aconitine은 어떤 계열인가?','alkaloid',['강심배당체','saponin','flavonoid'],'성분: 맹독 [alkaloid](aconitine, mesaconitine, hypaconitine, hygenamine).'],
+[6,35,'t','오두(바꽃)의 모근과 자근에서 얻는 생약을 바르게 짝지은 것은?','모근 → 오두(천오), 자근 → 부자',['모근 → 부자, 자근 → 오두','모근 → 승마, 자근 → 부자','모근 → 오두, 자근 → 위령선'],'약용: 모근 → 오두·천오(川烏), 자근 → 부자(附子).'],
+[6,35,'t','부자를 사용할 때의 처리로 옳은 것은?','수치(염부자·포부자·가공부자)로 저독성화 후 사용',['생것 그대로 사용','발효시켜 사용','반드시 외용으로만 사용'],'부자는 독성이 강해 수치로 저독성화 후 사용.'],
+[6,36,'t','위령선(으아리)의 용도는?','진통·신경통·류마티스·통풍·이뇨',['발한·해열·해독·소염','이뇨(강심)','고미건위'],'위령선: saponin clematoside, anemonin → 진통·신경통·류마티스·통풍·이뇨.'],
+[6,36,'t','승마의 용도는?','발한·해열·해독·소염',['진통·신경통·통풍','강정·강장','사하'],'승마: triterpene 배당체(cimigenol xyloside) → 발한·해열·해독·소염.'],
+[6,37,'b','복수초의 성분 cymarin(유독)은 어떤 계열인가?','강심배당체',['청산배당체','triterpenoid saponin','alkaloid'],'복수초 성분: [강심배당체] cymarin(유독) → 이뇨.'],
+[6,37,'t','할미꽃(백두옹)에 대해 옳은 것은?','anemonin은 강력한 심장독이라 복용에 주의',['독성이 전혀 없다','주성분은 berberine이다','용도는 강정·강장이다'],'백두옹: hederagenin 배당체, protoanemonin·anemonin → 소염·수렴·지혈·지사. anemonin은 강력한 심장독.'],
+[6,38,'t','히드라스근의 hydrastine이 원료로 쓰이는 약은?','자궁수축약',['국소마취약','진해제','항말라리아제'],'히드라스: alkaloid(hydrastine, berberine) — hydrastine은 자궁수축약 원료.'],
+[6,39,'t','음양곽(삼지구엽초)의 주성분과 용도는?','icariin — 강정·강장',['podophyllotoxin — 항암','berberine — 고미건위','aconitine — 강심'],'음양곽: prenylflavonoid 배당체(icariin) → 정액분비 촉진, 강정·강장.'],
+[6,39,'m','필기: "삼지구엽초" 이름의 뜻은?','3개의 가지에 9개의 잎',['9개의 가지에 3개의 잎','3년마다 9번 꽃이 핌','3가지 색, 9개의 꽃잎'],'필기: 3개의 가지에 9개의 잎 (2회 3출복엽).'],
+[6,40,'b','포도필룸 수지(resin)의 podophyllotoxin은 어떤 계열인가?','lignan',['alkaloid','flavonoid','steroid'],'성분: 수지(resin)에 [lignan](podophyllotoxin, α·β-peltatin).'],
+[6,40,'t','podophyllotoxin 유도체로 개발된 항암제는?','etoposide, teniposide',['vincristine, vinblastine','irinotecan, topotecan','paclitaxel'],'항암제 개발: podophyllotoxin 유도체 etoposide·teniposide. 필기: 폐암, 림프종, 백혈병.'],
+[6,40,'m','필기: "천연물이 의약품이 된 사례"로 적힌 것이 아닌 것은?','diosgenin → 인슐린',['salicin → aspirin','paclitaxel(taxol)','podophyllotoxin → etoposide'],'필기: 천연물이 의약품이 된 사례 (salicin→aspirin, paclitaxel) 및 podophyllotoxin 유도체.'],
+
+// ===== 7주차 자료 =====
+[7,2,'t','쥐방울과 지상부에 함유된 신독성 성분은?','aristolochic acid',['methyleugenol','higenamine','magnoflorine'],'쥐방울과: 지상부에 신독성 aristolochic acid(nitro 화합물) — 사용 주의.'],
+[7,2,'t','세신의 용도는?','해열·진통·진해·거담·이뇨',['강심·이뇨','사하','구어혈'],'세신: 정유(methyleugenol), lignan, higenamine → 해열·진통·진해·거담·이뇨.'],
+[7,3,'t','청목향과 마두령의 용도를 바르게 연결한 것은?','청목향 — 진통·소염·해독, 마두령 — 진정·거담',['청목향 — 진정·거담, 마두령 — 진통·소염','둘 다 사하','둘 다 강심'],'청목향 — 진통·소염·해독, 마두령 — 진정·거담.'],
+[7,4,'t','작약의 주성분 paeoniflorin은 어떤 화합물인가?','monoterpene 배당체',['sesquiterpene lactone','isoquinoline alkaloid','anthraquinone'],'작약: paeoniflorin(monoterpene 배당체), paeonin, benzoic acid.'],
+[7,4,'t','목단피의 대표 성분은?','paeonol',['paeoniflorin 단독','glycyrrhizin','berberine'],'목단피: paeonol, paeonoside, paeonolide, paeoniflorin, gallotannin.'],
+[7,4,'t','작약과 목단피의 공통 적응 분야는?','부인과 질환',['안과 질환','피부 질환','호흡기 질환'],'작약: 진통·진경·통경 — 부인과 질환 / 목단피: 소염·구어혈·진정·통경 — 부인과 질환.'],
+[7,5,'t','차의 발효 정도를 바르게 연결한 것은?','녹차 — 비발효, 오룡차 — 반발효, 홍차 — 발효',['녹차 — 발효, 홍차 — 비발효','오룡차 — 비발효, 녹차 — 반발효','모두 비발효'],'녹차(비발효) · 오룡차(반발효) · 홍차(발효) · 보이차.'],
+[7,5,'t','차엽의 catechin 성분은?','EGCG',['theophylline','caffeine','camellia saponin'],'차엽: caffeine, theophylline(purine 염기), catechin(EGCG).'],
+[7,6,'t','동백유의 용도는?','연고 기제·화장품·올리브유 대용',['구충제','진통제','사하제'],'동백유: oleic acid glyceride, camellia saponin → 연고 기제·화장품·올리브유 대용.'],
+[7,7,'b','고추나물에 함유된 적색 색소로, 가축에 광과민 피부염을 일으키는 성분은?','hypericin',['tannin','rutin','chelidonine'],'고추나물 성분: tannin, [hypericin]. 가축이 다량 섭취 후 햇빛 노출 시 피부염·탈모(광과민).'],
+[7,8,'t','아편의 alkaloid 성분이 아닌 것은?','cocaine',['morphine','codeine','papaverine'],'아편: morphine, codeine, noscapine, papaverine, thebaine 등 20여 종(meconic acid 염).'],
+[7,8,'t','양귀비과 식물이 함유하는 alkaloid 계열은?','isoquinoline alkaloid',['tropane alkaloid','indole alkaloid','quinoline alkaloid'],'양귀비과: 흰색·황적색 유액 풍부, isoquinoline alkaloid 함유.'],
+[7,9,'t','현호색의 성분과 용도는?','corydaline — 진통·진경',['chelidonine — 지혈','morphine — 마취','berberine — 건위'],'현호색: (+)-corydaline, (+)-tetrahydropalmatine → 진통·진경(위장약 배합).'],
+[7,9,'t','자르면 황색 유액이 나오는 식물은?','애기똥풀',['현호색','양귀비','살구나무'],'애기똥풀: 자르면 황색 유액, 6–8월 황색 꽃. 성분 chelidonine.'],
+[7,10,'t','Prunus 속 종자·잎에 함유된 청산배당체는?','amygdalin, prunasin',['cycasin','hesperidin','glycyrrhizin'],'장미과 Prunus 속: 종자·잎에 청산배당체(amygdalin, prunasin).'],
+[7,10,'t','행인(살구씨)의 용도는?','진해·거담',['구어혈','수렴·지사','완하'],'행인: amygdalin, 지방유, emulsin → 진해·거담. 쓴 것은 약용, 단 것은 식용.'],
+[7,10,'t','행인의 amygdalin을 분해하는 효소는?','emulsin',['alliinase','myrosinase','amylase'],'행인 성분: amygdalin, 지방유(oleic acid), 분해효소 emulsin.'],
+[7,11,'t','도인(복숭아씨)의 용도는?','구어혈 — 월경통·월경불순·타박통',['진해·거담','수렴·지사','방향성 건위'],'도인: amygdalin, emulsin → 구어혈.'],
+[7,11,'t','익기 직전의 청매·낙과를 주의해야 하는 이유는?','amygdalin이 많아 HCN 중독 위험',['caffeine이 많아 불면 유발','oxalic acid가 많아 결석 유발','sennoside가 많아 설사 유발'],'주의: 청매·낙과는 amygdalin이 많아 HCN 중독 위험.'],
+[7,11,'t','오매의 용도는?','수렴 — 지사·지혈·구충',['구어혈','진해·거담','강심'],'오매: 유기산, oleanolic acid → 수렴 — 지사·지혈·구충.'],
+[7,12,'t','감초의 glycyrrhizin의 감미도는?','설탕의 약 150배',['설탕의 약 2배','설탕의 약 10배','설탕의 약 1000배'],'glycyrrhizin(설탕의 150배 감미), glycyrrhetinic acid, liquiritin.'],
+[7,12,'m','필기: glycyrrhizin의 화합물 계열은?','triterpenoid saponin',['steroidal saponin','isoflavone','alkaloid'],'필기: 감초 — triterpenoid saponin (당 + triterpene).'],
+[7,12,'m','필기: 감초에 대해 적힌 내용은?','가장 오래된 약용식물',['가장 최근에 발견된 약용식물','독성이 가장 강한 약용식물','한국 특산 약용식물'],'필기: 감초 — 가장 오래된 약용식물.'],
+[7,12,'t','콩과의 특징으로 옳은 것은?','성분이 가장 다양한 과이며 과실은 두과(꼬투리)',['쌍떡잎식물 중 가장 원시적','과실은 골돌과','줄기와 잎에 유액'],'콩과: 잎은 탁엽이 있는 우상복엽, 과실은 두과(꼬투리), 성분이 가장 다양한 과.'],
+[7,13,'t','황기의 saponin 성분은?','astragaloside',['glycyrrhizin','platycodin','ginsenoside'],'황기: formononetin(isoflavone 배당체), astragaloside I–VIII(saponin) → 대표적 강장 약재.'],
+[7,14,'t','괴화(회화나무 꽃봉오리)의 주성분은?','rutin',['matrine','puerarin','sennoside'],'괴화: rutin(flavonoid), triterpenoid saponin → 지혈·고혈압·동맥경화 예방, rutin 제조 원료.'],
+[7,14,'m','필기: rutin의 작용은?','혈관 투과성 억제 — 고혈압에 의한 출혈 예방',['혈당 상승','중추신경 흥분','장 운동 촉진'],'필기: rutin — 혈관 투과성 억제 작용, 고혈압에 의한 출혈 예방.'],
+[7,14,'t','고삼의 alkaloid 성분은?','matrine, oxymatrine',['rutin','trifolirhizin','puerarin'],'고삼: matrine, oxymatrine(alkaloid), trifolirhizin(flavonoid) → 고미건위·해열·지사.'],
+[7,15,'t','결명자의 용도는?','완하·정장·강장·변비, 눈의 충혈',['구어혈','지혈','국소마취'],'결명자: anthraquinone(emodin, obtusifolin) → 완하·정장·강장·변비, 건강차 / 눈의 충혈.'],
+[7,15,'t','센나엽의 완하 성분은?','sennoside A·B',['emodin','obtusifolin','rutin'],'센나엽: sennoside A·B(dianthrone 배당체) → 완하제·변비 치료제.'],
+[7,15,'m','필기: sennoside가 작용하는 방식은?','대장의 세균에 의해 분해된 뒤 흡수·작용',['위에서 바로 흡수','간에서 활성화','혈중에서 효소로 분해'],'필기: 대장의 세균에 의해 분해되어 흡수(그 전에는 흡수 X).'],
+[7,16,'t','갈근의 isoflavone 성분은?','puerarin, daidzin',['rutin','matrine','glycyrrhizin'],'갈근: 전분, isoflavone 배당체(daidzin, daidzein, puerarin) → 해열·진경·발한(갈근탕).'],
+[7,16,'t','칡꽃(갈화)의 용도는?','숙취',['해열·발한','구충','지혈'],'갈화는 숙취.'],
+[7,17,'t','코카엽의 cocaine은 어떤 계열이며 용도는?','tropane alkaloid — 국소마취약 원료',['isoquinoline alkaloid — 진통제','indole alkaloid — 항암제','quinoline alkaloid — 말라리아약'],'코카엽: (−)-cocaine(tropane alkaloid) → 국소마취약 원료. 습관성 마약, 마약법 규제.'],
+[7,18,'t','대극의 용도와 주의사항은?','준하제·이뇨약 — 임산부·허약자 금기',['강장 — 누구나 사용 가능','국소마취 — 외용만','진해 — 소아 전용'],'대극: 준하제·이뇨약(임산부·허약자 금기). 대극과는 유액(diterpene) 독성 주의.'],
+[7,18,'t','광대싸리(일엽추)의 alkaloid와 용도는?','securinine — 강장·요통·안면신경마비',['euphorbon — 준하','berberine — 건위','cocaine — 마취'],'광대싸리: securinine, allosecurinine, rutin → 강장·요통·안면신경마비.'],
+[7,19,'t','귤껍질(진피)의 flavanone 배당체는?','hesperidin',['limonin','naringin','rutin'],'진피: hesperidin, 정유((+)-limonene) → 건위·소화·진해거담.'],
+[7,19,'t','운향과 귤속의 성분 연결이 옳지 않은 것은?','limonin — 정유',['limonene — 정유','hesperidin — flavanone','limonin — 고미'],'귤속: limonene(정유), hesperidin(flavanone), limonin(고미, triterpene).'],
+[7,20,'t','산초의 신미(매운맛) 성분은?','sanshool',['evodiamine','limonin','rutin'],'산초: 정유(limonene, geraniol), sanshool I·II, sanshoamide(신미).'],
+[7,21,'t','오수유의 alkaloid 성분은?','evodiamine, rutaecarpine',['berberine, palmatine','securinine','naringin, poncirin'],'오수유: 정유, evodiamine, rutaecarpine(alkaloid), limonin → 위통·두통·구토.'],
+[7,22,'t','황백(황벽나무 수피)의 주성분은?','berberine',['hesperidin','evodiamine','sanshool'],'황백: berberine, palmatine(isoquinoline alkaloid), obakunone, limonin → 고미건위·정장·지사·항균.'],
+[7,23,'t','서리자(갈매나무 열매)의 성분과 용도는?','emodin·chrysophanol — 구충·수종·하제',['sanjoinine — 불면','rutin — 지혈','berberine — 고미건위'],'서리자: emodin, chrysophanol(anthraquinone) → 구충·수종·하제(대황·센나와 같은 계열).'],
+[7,24,'t','산조인(묏대추 씨)의 용도는?','불면·진정·강장',['숙취','완화·이뇨·교미','구충'],'산조인: sanjoinine(cyclopeptide alkaloid), jujuboside → 불면·진정·강장.'],
+[7,24,'t','헛개나무(지구자)의 용도는?','이뇨·해독·숙취',['불면·진정','구어혈','국소마취'],'지구자: triterpenoid saponin, taxifolin, dihydromyricetin → 이뇨·해독·숙취.'],
+[7,25,'t','목화 종자의 gossypol에 대한 설명으로 옳은 것은?','정자 사멸 작용이 있어 식용 시 alkali 세척으로 제거',['혈당강하 작용으로 당뇨에 사용','강심 작용','청산배당체로 HCN 생성'],'gossypol: phenol성 aldehyde, 정자 사멸 작용 → 식용 시 alkali 세척으로 제거.'],
+[7,26,'t','정향의 주성분은?','eugenol',['anethole','camphor','cinnamic aldehyde'],'정향: 정유 다량(eugenol) → 방향성 건위제·향신료.'],
+[7,27,'t','희수의 camptothecin 유도체로 개발된 항암제는?','irinotecan, topotecan',['etoposide, teniposide','vincristine, vinblastine','paclitaxel'],'희수: camptothecin(quinoline alkaloid) → 유도체 irinotecan·topotecan → 항암제.'],
+[7,28,'t','"시베리아인삼"으로 불리며 eleutheroside를 함유하는 식물은?','가시오갈피',['섬오갈피','인삼','독활'],'가시오갈피(시베리아인삼): eleutheroside A–G → 강장·피로회복.'],
+[7,29,'t','인삼 ginsenoside 중 PPT형에 해당하는 것은?','Rg1',['Rb1','Rb2','Rc'],'PPD형(Rb1·Rb2·Rc·Rd) · PPT형(Re·Rf·Rg1).'],
+[7,29,'m','필기: ginsenoside의 화합물 계열은?','triterpenoid saponin (dammarane형)',['steroidal saponin','isoquinoline alkaloid','lignan'],'ginsenoside(dammarane형). 필기: triterpenoid saponin.'],
+[7,30,'t','두릅나무 총목피의 saponin은?','elatoside (oleanolic acid·hederagenin 배당체)',['araloside','ginsenoside','platycodin'],'두릅나무: oleanolic acid·hederagenin saponin(elatoside) → 신경통·건위정장. 독활은 araloside.'],
+[7,31,'m','필기: 신선초 전초의 노란 즙과 관련된 성분 계열은?','chalcone (xanthoangelol 등)',['anthraquinone','carotenoid','berberine'],'신선초: coumarin, chalcone(xanthoangelol, 4-hydroxyderricin). 필기: 노란 즙 → chalcone.'],
+[7,32,'t','참당귀의 대표 성분은?','decursin (pyranocoumarin)',['ligustilide','cnidilide','imperatorin'],'참당귀: decursin, decursinol, nodakenin(pyranocoumarin) / 일당귀: butylidenephthalide, ligustilide(phthalide).'],
+[7,32,'t','일당귀의 phthalide 성분은?','ligustilide, butylidenephthalide',['decursin, decursinol','oxypeucedanin','asiaticoside'],'일당귀: butylidenephthalide, ligustilide(phthalide), coumarin → 통경·진정·정혈·강장.'],
+[7,33,'t','병풀(적설초)의 성분과 용도는?','asiaticoside — 상처치유 연고',['cnidilide — 보혈','imperatorin — 신경통','decursin — 활혈'],'병풀: asiaticoside, centelloside(triterpenoid saponin) → 상처치유 연고.'],
+[7,33,'t','천궁의 용도는?','보혈·정혈·진정·진경',['신경통·관절통·두통','상처치유','위산분비 억제'],'천궁: cnidilide, ligustilide(phthalide) → 보혈·정혈·진정·진경.'],
+[7,34,'b','일일초의 vincristine, vinblastine의 용도는?','항암제 — 백혈병·악성림프종·소아종양',['강심제','국소마취제','말라리아 치료제'],'일일초: vincristine, vinblastine(dimeric indole alkaloid) → [항암제].'],
+[7,34,'t','협죽도과의 유독 성분 연결이 옳은 것은?','협죽도 — oleandrin, 스트로판투스 — ouabain',['협죽도 — cocaine','스트로판투스 — morphine','협죽도 — camptothecin'],'협죽도 — oleandrin, 스트로판투스 — ouabain (독성 주의).'],
+[7,35,'b','디기탈리스엽의 용도 "____·이뇨"의 빈칸은?','강심',['사하','발한','진해'],'디기탈리스: digitoxin → [강심]·이뇨 — 울혈성 심부전(축적성 주의).'],
+[7,35,'t','털디기탈리스(D. lanata)의 성분은?','lanatoside A·B·C, digoxin',['purpurea glycoside A·B','catalpol','harpagide'],'털디기탈리스: lanatoside A·B·C, digoxin.'],
+[7,35,'t','숙지황의 가공법은?','구증구포',['훈제','증포 1회','발효'],'지황: 뿌리 → 지황(숙지황: 구증구포) — catalpol, 보혈·강장.'],
+[7,36,'t','길경(도라지)의 saponin과 용도는?','platycodin — 거담·진해·배농',['ginsenoside — 강장','glycyrrhizin — 감미','asiaticoside — 상처치유'],'길경: platycodin A–H(saponin) → 거담·진해·배농.'],
+[7,37,'t','인진호(사철쑥)의 용도는?','황달·습진, 담즙분비 촉진',['말라리아','지혈','강심'],'인진호: 정유, capillarisin, scoparone(coumarin) → 황달·습진, 담즙분비 촉진.'],
+[7,38,'t','개똥쑥(청호)에서 얻는 말라리아 치료제는?','artemisinin',['quinine','eucalyptol','thujone'],'청호: artemisinin, 정유 → 해열, artemisinin은 말라리아 치료제. 필기: 노벨상 수상.'],
+[7,38,'t','애엽(쑥 잎)의 용도는?','지혈 — 복통·하리·자궁출혈, 자양강장',['말라리아','황달','강심'],'애엽: eucalyptol, thujone → 지혈, 자양강장.'],
+];
+
+</script>
+<script>
+// ---------- 유틸 ----------
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uniq = a => [...new Set(a)];
+const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return 'q' + (h >>> 0).toString(36); };
+function josa(w, a, b) {
+  let t = w.replace(/\([^)]*\)\s*$/, '').trim();
+  const c = t.charCodeAt(t.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return w + a + '(' + b + ')';
+  return w + (((c - 0xAC00) % 28) ? a : b);
+}
+const TYPE_LABEL = { b: '빈칸', t: '본문', m: '필기' };
+const KIND_LABEL = { name: '생약명', part: '약용부위', origin: '기원식물', fam: '과(科)', notfam: '과(科)', custom: '' };
+const W_LABEL = w => `${w}주차 자료`;
+
+// ---------- 약용부위 그룹(동의어 오답 방지) ----------
+function pg(p) {
+  const g = [];
+  if (/뿌리줄기|근경/.test(p)) g.push('rh');
+  if (/뿌리껍질|근피/.test(p)) g.push('rb');
+  if (/수피|나무껍질|속껍질|줄기 껍질/.test(p)) g.push('bark');
+  const q = p.replace(/뿌리줄기|뿌리껍질/g, '');
+  if (/뿌리|괴근|팽대부|지하부|년근/.test(q)) g.push('root');
+  if (/종자|씨|배\)/.test(p)) g.push('seed');
+  if (/잎/.test(p)) g.push('leaf');
+  if (/열매|과실|과피/.test(p)) g.push('fruit');
+  if (/꽃/.test(p)) g.push('flower');
+  if (/지상부|전초/.test(p)) g.push('herb');
+  if (/비늘줄기|인경/.test(p)) g.push('bulb');
+  if (/덩이줄기|괴경/.test(p)) g.push('tuber');
+  if (/구경/.test(p)) g.push('corm');
+  if (/가지/.test(p)) g.push('twig');
+  if (/목부/.test(p)) g.push('wood');
+  return g;
+}
+const conflict = (a, b) => { const ga = pg(a), gb = pg(b); return a === b || ga.some(x => gb.includes(x)); };
+
+// ---------- 문제 생성 ----------
+const R = RECORDS.map(([w, s, fam, plant, part, name, hanja, blank]) => ({ w, s, fam, plant, part, name, hanja, blank }));
+const nm = r => r.hanja ? `${r.name}(${r.hanja})` : r.name;
+const BANK = [];
+function add(o) { o.id = hash(o.kind + '|' + o.q + '|' + o.a); BANK.push(o); }
+
+R.forEach(r => {
+  const src = `${r.plant} — ${r.part} → ${nm(r)} [${r.fam}]`;
+  // 생약명 (식물명과 같아 너무 쉬운 경우 제외)
+  const pb = r.plant.replace(/\(.*\)/, ''), nb = r.name.replace(/\(.*\)/, '');
+  if (!(nb.includes(pb) || pb.includes(nb))) add({ w: r.w, s: r.s, type: r.blank.includes('n') ? 'b' : 't', kind: 'name',
+    q: `${r.plant}의 「${r.part}」${josa(r.part, '을', '를').slice(r.part.length)} 약용으로 할 때의 생약명은?`,
+    a: r.name, pool: () => {
+      const same = uniq(R.filter(x => x.w === r.w && x.name !== r.name).map(x => x.name));
+      const other = uniq(R.filter(x => x.name !== r.name).map(x => x.name));
+      return [same, other];
+    }, e: src });
+  // 약용부위
+  add({ w: r.w, s: r.s, type: r.blank.includes('p') ? 'b' : 't', kind: 'part',
+    q: `생약 「${nm(r)}」의 약용부위는? (기원식물: ${r.plant})`, a: r.part,
+    pool: () => [PARTS.filter(p => !conflict(p, r.part)), []], e: src });
+  // 기원식물
+  const base = r.plant.replace(/\(.*\)/, '');
+  if (!r.name.includes(base) && !base.includes(r.name.replace(/\(.*\)/, ''))) {
+    add({ w: r.w, s: r.s, type: 't', kind: 'origin', q: `생약 「${nm(r)}」의 기원식물은?`, a: r.plant,
+      pool: () => {
+        const bad = new Set(R.filter(x => x.name === r.name).map(x => x.plant));
+        const same = uniq(R.filter(x => x.w === r.w && !bad.has(x.plant)).map(x => x.plant));
+        return [same, uniq(R.filter(x => !bad.has(x.plant)).map(x => x.plant))];
+      }, e: src });
+  }
+});
+// 과(科) 문제
+const FAMS = uniq(R.map(r => r.fam));
+const plants = uniq(R.map(r => r.plant + '|' + r.fam + '|' + r.w + '|' + r.s));
+const seenPlant = new Set();
+plants.forEach(k => {
+  const [plant, fam, w, s] = k.split('|');
+  if (seenPlant.has(plant)) return; seenPlant.add(plant);
+  add({ w: +w, s: +s, type: 't', kind: 'fam', q: `「${plant}」${josa(plant, '은', '는').slice(plant.length)} 어느 과에 속하는가?`, a: fam,
+    pool: () => { const same = FAMS.filter(f => f !== fam && R.some(r => r.fam === f && r.w === +w)); return [same, FAMS.filter(f => f !== fam)]; },
+    e: `${plant} → ${fam}` });
+});
+FAMS.forEach(f => {
+  const ps = uniq(R.filter(r => r.fam === f).map(r => r.plant));
+  if (ps.length < 3) return;
+  const r0 = R.find(r => r.fam === f);
+  add({ w: r0.w, s: r0.s, type: 't', kind: 'notfam', q: `다음 중 ${f}에 속하지 않는 식물은?`, a: '__other__', fam: f, members: ps,
+    e: `${f}: ${ps.join(', ')}` });
+});
+// 직접 작성 문제
+CUSTOM.forEach(([w, s, type, q, a, d, e]) => add({ w, s, type, kind: 'custom', q, a, d, e }));
+
+
+function buildOptions(o) {
+  if (o.kind === 'custom') return shuffle([o.a, ...o.d]).map(t => ({ t, ok: t === o.a }));
+  if (o.kind === 'notfam') {
+    const ins = shuffle(o.members).slice(0, 3);
+    const outsiders = uniq(R.filter(r => r.fam !== o.fam && !o.members.includes(r.plant)).map(r => r.plant));
+    const near = outsiders.filter(p => R.some(r => r.plant === p && r.w === o.w));
+    const out = shuffle(near.length ? near : outsiders)[0];
+    o._ans = out;
+    return shuffle([...ins.map(t => ({ t, ok: false })), { t: out, ok: true }]);
+  }
+  const [pref, rest] = o.pool();
+  let d = shuffle(pref).slice(0, 3);
+  if (d.length < 3) d = d.concat(shuffle(rest.filter(x => !d.includes(x) && x !== o.a)).slice(0, 3 - d.length));
+  return shuffle([o.a, ...d]).map(t => ({ t, ok: t === o.a }));
+}
+
+// ---------- 저장(오답노트) ----------
+const KEY = 'medplant_wrong_v1';
+let MEM = {};
+const loadW = () => { try { const v = localStorage.getItem(KEY); return v ? JSON.parse(v) : { ...MEM }; } catch { return { ...MEM }; } };
+const saveW = w => { MEM = { ...w }; try { localStorage.setItem(KEY, JSON.stringify(w)); } catch {} };
+
+// ---------- 상태 ----------
+let S = null;
+function show(id) { document.querySelectorAll('.screen').forEach(e => e.hidden = true); $('#' + id).hidden = false; window.scrollTo(0, 0); }
+
+function filtered() {
+  const ws = [...document.querySelectorAll('[name=w]:checked')].map(e => +e.value);
+  const ts = [...document.querySelectorAll('[name=t]:checked')].map(e => e.value);
+  const ks = [...document.querySelectorAll('[name=k]:checked')].map(e => e.value);
+  return BANK.filter(o => ws.includes(o.w) && ts.includes(o.type) &&
+    (o.kind === 'custom' || ks.includes(o.kind === 'notfam' ? 'fam' : o.kind)));
+}
+function updateCount() {
+  document.querySelectorAll('.chips label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+  const n = filtered().length;
+  $('#poolCount').textContent = n;
+  $('#startBtn').disabled = n === 0;
+  const wn = Object.keys(loadW()).filter(id => BANK.some(o => o.id === id)).length;
+  $('#wrongCount').textContent = wn;
+  $('#wrongBtn').disabled = wn === 0;
+}
+
+function start(list, mode) {
+  const nSel = $('#num').value;
+  let qs = $('#order').value === 'seq' && mode !== 'wrong' ? list.slice().sort((a, b) => a.w - b.w || a.s - b.s) : shuffle(list);
+  if (nSel !== 'all' && mode !== 'wrong') qs = qs.slice(0, +nSel);
+  S = { qs, i: 0, score: 0, wrongs: [], mode };
+  show('quiz'); render();
+}
+
+function render() {
+  const o = S.qs[S.i];
+  S.opts = buildOptions(o); S.answered = false;
+  $('#prog').textContent = `${S.i + 1} / ${S.qs.length}`;
+  $('#bar').style.width = (S.i / S.qs.length * 100) + '%';
+  $('#scoreNow').textContent = `정답 ${S.score}`;
+  $('#tags').innerHTML = `<span class="tag t-${o.type}">${TYPE_LABEL[o.type]}</span>` +
+    (KIND_LABEL[o.kind] ? `<span class="tag">${KIND_LABEL[o.kind]}</span>` : '') +
+    `<span class="tag ghost">${W_LABEL(o.w)} · 슬라이드 ${o.s}</span>` +
+    (S.mode === 'wrong' ? `<span class="tag t-w">오답 ${loadW()[o.id]?.c || 1}회</span>` : '');
+  $('#qtext').textContent = o.q;
+  const box = $('#opts'); box.innerHTML = '';
+  S.opts.forEach((op, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.innerHTML = `<span class="num">${k + 1}</span><span>${op.t}</span>`;
+    b.onclick = () => answer(k);
+    box.appendChild(b);
+  });
+  $('#feedback').hidden = true; $('#nextBtn').hidden = true;
+}
+
+function answer(k) {
+  if (S.answered) return; S.answered = true;
+  const o = S.qs[S.i], op = S.opts[k];
+  const btns = [...document.querySelectorAll('.opt')];
+  S.opts.forEach((x, j) => { if (x.ok) btns[j].classList.add('right'); btns[j].disabled = true; });
+  const W = loadW();
+  let msg;
+  if (op.ok) {
+    S.score++;
+    if (S.mode === 'wrong' && W[o.id]) { delete W[o.id]; msg = '정답! 오답노트에서 지웠어요.'; } else msg = '정답!';
+    $('#feedback').className = 'fb ok';
+  } else {
+    btns[k].classList.add('wrong');
+    W[o.id] = { c: (W[o.id]?.c || 0) + 1, t: Date.now() };
+    S.wrongs.push({ o, pick: op.t, ans: S.opts.find(x => x.ok).t });
+    msg = '오답 — 오답노트에 저장했어요.';
+    $('#feedback').className = 'fb no';
+  }
+  saveW(W);
+  $('#feedback').innerHTML = `<b>${msg}</b><div class="exp">${o.e}</div><div class="src">출처: ${W_LABEL(o.w)} · 슬라이드 ${o.s}</div>`;
+  $('#feedback').hidden = false; $('#nextBtn').hidden = false;
+  $('#nextBtn').textContent = S.i + 1 < S.qs.length ? '다음 문제 →' : '결과 보기';
+  $('#scoreNow').textContent = `정답 ${S.score}`;
+  $('#nextBtn').focus();
+}
+
+function next() {
+  if (S.i + 1 < S.qs.length) { S.i++; render(); }
+  else finish();
+}
+
+function finish() {
+  const n = S.qs.length, pct = Math.round(S.score / n * 100);
+  $('#resScore').textContent = `${S.score} / ${n}`;
+  $('#resPct').textContent = `${pct}점`;
+  $('#resList').innerHTML = S.wrongs.length ? S.wrongs.map(w => `
+    <div class="card wcard"><div class="wq">${w.o.q}</div>
+    <div class="wa">내 답: <s>${w.pick}</s></div><div class="wa ok">정답: <b>${w.ans}</b></div>
+    <div class="exp">${w.o.e}</div><div class="src">${W_LABEL(w.o.w)} · 슬라이드 ${w.o.s}</div></div>`).join('')
+    : '<p class="muted">틀린 문제가 없어요 🎉</p>';
+  show('result'); updateCount();
+}
+
+function renderNote() {
+  const W = loadW();
+  const items = BANK.filter(o => W[o.id]).sort((a, b) => W[b.id].c - W[a.id].c || a.w - b.w || a.s - b.s);
+  $('#noteList').innerHTML = items.length ? items.map(o => {
+    const ans = o.kind === 'notfam' ? `(${o.fam} 소속: ${o.members.join(', ')})` : o.a;
+    return `<div class="card wcard"><div class="row"><span class="tag t-${o.type}">${TYPE_LABEL[o.type]}</span><span class="tag ghost">${W_LABEL(o.w)} · 슬라이드 ${o.s}</span><span class="tag t-w">${W[o.id].c}회 틀림</span><button class="x" data-id="${o.id}" title="삭제">✕</button></div>
+    <div class="wq">${o.q}</div><div class="wa ok">정답: <b>${ans}</b></div><div class="exp">${o.e}</div></div>`;
+  }).join('') : '<p class="muted">오답노트가 비어 있어요.</p>';
+  document.querySelectorAll('.x').forEach(b => b.onclick = () => { const W = loadW(); delete W[b.dataset.id]; saveW(W); renderNote(); updateCount(); });
+  $('#noteSolve').disabled = !items.length;
+  show('note');
+}
+
+// ---------- 이벤트 ----------
+document.querySelectorAll('input').forEach(e => e.addEventListener('change', updateCount));
+$('#startBtn').onclick = () => start(filtered(), 'normal');
+$('#wrongBtn').onclick = () => { const W = loadW(); start(BANK.filter(o => W[o.id]), 'wrong'); };
+$('#noteBtn').onclick = renderNote;
+$('#noteSolve').onclick = () => { const W = loadW(); start(BANK.filter(o => W[o.id]), 'wrong'); };
+$('#noteClear').onclick = () => { if ((() => { try { return confirm('오답노트를 모두 지울까요?'); } catch { return true; } })()) { saveW({}); renderNote(); updateCount(); } };
+$('#nextBtn').onclick = next;
+document.querySelectorAll('.home').forEach(b => b.onclick = () => { show('setup'); updateCount(); });
+$('#quitBtn').onclick = () => {
+  const done = S.i + (S.answered ? 1 : 0);
+  if (!done) { show('setup'); updateCount(); return; }
+  S.qs = S.qs.slice(0, done); finish();
+};
+document.addEventListener('keydown', e => {
+  if ($('#quiz').hidden) return;
+  if (/^[1-4]$/.test(e.key) && !S.answered) answer(+e.key - 1);
+  else if ((e.key === 'Enter' || e.key === ' ') && S.answered) { e.preventDefault(); next(); }
+});
+$('#total').textContent = BANK.length;
+updateCount();
+
+</script>
+</body>
+</html>
